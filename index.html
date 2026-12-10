@@ -34,9 +34,9 @@ a.go{display:inline-block;margin-top:6px;background:#fff;color:#1b2a6b;padding:1
 </div>
 <script>
 var APP='https://script.google.com/macros/s/AKfycbxOzJJG9YYMjHNBtVDVQrpHpFOJXOgyCSzOgOOL5N9RG29jObuwnM-63rBmb3JqNNNS/exec';
-document.getElementById('go').href=APP;
+document.getElementById('go').href='app.html';
 var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||/[?&]home=1/.test(location.search);
-if(standalone){document.getElementById('msg').innerHTML='<p>출석 앱을 여는 중…</p>';location.replace(APP);}
+if(standalone){location.replace('app.html');}
 </script>
 </body>
 </html>
