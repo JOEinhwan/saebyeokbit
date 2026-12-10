@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새벽빛</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="새벽빛">
+<meta name="application-name" content="새벽빛">
+<meta name="theme-color" content="#1b2a6b">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;
+background:linear-gradient(#1b2a6b,#6a3d9a 60%,#f57c5b);color:#fff;font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}
+img{width:120px;height:120px;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{font-size:22px;font-weight:800;margin-top:6px}
+p{font-size:14px;opacity:.9;line-height:1.6}
+a.go{display:inline-block;margin-top:6px;background:#fff;color:#1b2a6b;padding:13px 26px;border-radius:14px;text-decoration:none;font-weight:800}
+.tip{background:rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.7;max-width:340px;text-align:left}
+</style>
+</head>
+<body>
+<img src="icon-192.png" alt="새벽빛">
+<h1>새벽 빛 청소년부</h1>
+<div id="msg">
+  <a class="go" id="go" href="#">출석 앱 열기</a>
+  <div class="tip">📱 <b>홈 화면에 추가</b>하면 '새벽빛' 아이콘으로 바로 열 수 있어요.<br>
+  · 아이폰(사파리): 공유 버튼 → 홈 화면에 추가<br>
+  · 갤럭시(크롬): ⋮ 메뉴 → 홈 화면에 추가</div>
+</div>
+<script>
+var APP='https://script.google.com/macros/s/AKfycbxOzJJG9YYMjHNBtVDVQrpHpFOJXOgyCSzOgOOL5N9RG29jObuwnM-63rBmb3JqNNNS/exec';
+document.getElementById('go').href=APP;
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||/[?&]home=1/.test(location.search);
+if(standalone){document.getElementById('msg').innerHTML='<p>출석 앱을 여는 중…</p>';location.replace(APP);}
+</script>
+</body>
+</html>
