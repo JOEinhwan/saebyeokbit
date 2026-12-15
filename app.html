@@ -33,6 +33,7 @@ window.addEventListener('message',function(e){
     if(!/\.googleusercontent\.com$/.test(new URL(e.origin).hostname))return;
     var d=e.data||{};if(!d||!d.sbk)return;
     if(d.sbk==='ready'){hideLd();return}
+    if(d.sbk==='ovs'){var on=!!d.on,h=document.documentElement,b=document.body;h.style.overscrollBehavior=b.style.overscrollBehavior=on?'none':'';h.style.overflow=b.style.overflow=on?'hidden':'';return}
     var K='sbk_'+String(d.key||'pin');
     if(d.sbk==='get'){e.source.postMessage({sbk:'val',key:d.key||'pin',val:localStorage.getItem(K)||''},e.origin)}
     else if(d.sbk==='set'){localStorage.setItem(K,String(d.val||''))}
