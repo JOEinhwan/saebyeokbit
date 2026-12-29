@@ -27,14 +27,18 @@ html.sa #sb{height:max(12px,env(safe-area-inset-top,0px));pointer-events:none}
 html.sa #fr{top:env(safe-area-inset-top,0px);bottom:auto;height:min(100%,calc(100vh - env(safe-area-inset-top,0px)))}
 html.sa body{height:auto;min-height:calc(100% + 20px)}
 </style>
-<script>if(navigator.standalone===true)document.documentElement.classList.add('sa')</script>
+<style>html.ld #sb{display:none}</style>
+<script>if(navigator.standalone===true)document.documentElement.classList.add('sa');
+// 로딩 중에는 시계 줄도 로딩 화면 색, 끝나면 초록
+function ldTop(on){document.documentElement.classList.toggle('ld',on);document.querySelector('meta[name=theme-color]').content=on?((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'#121212':'#ffffff'):'#2e7d32'}
+ldTop(true)</script>
 </head>
 <body>
 <div id="sb"></div>
 <div id="ld"><img src="logo.png" alt="진천중앙교회"><div class="lt">LOADING...</div><div class="bar"><i></i></div></div>
 <div id="fr"><iframe src="https://script.google.com/macros/s/AKfycbxOzJJG9YYMjHNBtVDVQrpHpFOJXOgyCSzOgOOL5N9RG29jObuwnM-63rBmb3JqNNNS/exec" title="새벽빛" allow="clipboard-write"></iframe></div>
 <script>
-function hideLd(){var l=document.getElementById('ld');if(!l)return;l.style.opacity='0';setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l)},500)}
+function hideLd(){var l=document.getElementById('ld');if(!l)return;ldTop(false);l.style.opacity='0';setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l)},500)}
 setTimeout(hideLd,20000);
 // 상단(시계 줄)을 누르면 앱 화면을 맨 위로: 아이폰이 바깥 화면을 0으로 올리는 것을 감지해 안쪽 앱에 알림
 var APPW=null,APPO='';
