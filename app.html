@@ -8,13 +8,12 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="새벽빛">
 <meta name="theme-color" content="#2e7d32">
   <script src="logo.js"></script>
 <style>
 html,body{margin:0;height:100%;background:#2e7d32}
-#fr{position:fixed;top:0;left:0;right:0;bottom:0}
+#fr{position:fixed;top:0;left:0;right:0;bottom:0;background:#2e7d32}
 iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:block}
 #ld{position:fixed;inset:0;z-index:9;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s}
 #ld img{width:210px;max-width:58vw;height:auto}
@@ -24,7 +23,8 @@ iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:bl
 @keyframes pl{50%{opacity:.35}}
 @keyframes mv{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 #sb{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#2e7d32;z-index:10}
-html.sa #fr{top:env(safe-area-inset-top,0px)}
+html.sa #sb{height:max(12px,env(safe-area-inset-top,0px));pointer-events:none}
+html.sa #fr{top:env(safe-area-inset-top,0px);bottom:auto;height:min(100%,calc(100vh - env(safe-area-inset-top,0px)))}
 html.sa body{height:auto;min-height:calc(100% + 20px)}
 </style>
 <script>if(navigator.standalone===true)document.documentElement.classList.add('sa')</script>
