@@ -21,9 +21,9 @@ h1{font-size:22px;font-weight:800;margin-top:6px}
 p{font-size:14px;opacity:.9;line-height:1.6}
 a.go{display:inline-block;margin-top:6px;background:#fff;color:#1b2a6b;padding:13px 26px;border-radius:14px;text-decoration:none;font-weight:800}
 .tip{background:rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;font-size:13px;line-height:1.7;max-width:340px;text-align:left}
-html.sa body{background:#2e7d32}html.sa body>*{visibility:hidden}
+html.sa body{background:#fff}@media (prefers-color-scheme:dark){html.sa body{background:#121212}}html.sa body>*{visibility:hidden}
 </style>
-<script>if(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))document.documentElement.classList.add('sa')</script>
+<script>if(navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)){document.documentElement.classList.add('sa');document.querySelector('meta[name=theme-color]').content=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'#121212':'#ffffff'}</script>
 </head>
 <body>
 <img src="icon-192.png" alt="새벽빛">
