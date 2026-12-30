@@ -57,7 +57,9 @@ function insT(){return document.getElementById('sm').offsetHeight||0}
 // 시계 뒤까지 채우는 화면에서는 메뉴 아래 남는 바탕을 메뉴와 같은 흰색으로
 function setIns(){document.documentElement.classList.toggle('ins',insT()>0)}
 setIns();window.addEventListener('load',setIns);
-function sendIns(){setIns();if(APPW)try{APPW.postMessage({sbk:'inset',top:insT()},APPO)}catch(x){}}
+// 아이폰만: 시계 줄과 제목 사이 간격을 20px(홈 버튼 아이폰은 8px) 줄임. 갤럭시·아이패드·PC는 그대로
+function appT(){var t=insT();if(navigator.standalone!==true||Math.min(screen.width,screen.height)>=600)return t;return t>40?t-20:Math.max(0,t-8)}
+function sendIns(){setIns();if(APPW)try{APPW.postMessage({sbk:'inset',top:appT()},APPO)}catch(x){}}
 window.addEventListener('resize',function(){setTimeout(sendIns,100)});
 function goTop(){if(APPW)try{APPW.postMessage({sbk:'top'},APPO)}catch(x){}}
 document.getElementById('sb').addEventListener('click',goTop);
