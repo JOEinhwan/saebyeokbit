@@ -32,6 +32,8 @@ html.sa body{height:auto;min-height:calc(100% + 20px)}
 </style>
 <style>html.ld #sb{display:none}
 html.ins,html.ins body,html.ins #fr{background:#fff}
+html.sa.ins body{min-height:calc(100% + env(safe-area-inset-top,0px) + 20px)}
+html.ins.up #sb{height:env(safe-area-inset-top,0px);pointer-events:none}
 @media (prefers-color-scheme:dark){html.ins.ld,html.ins.ld body{background:#121212}}</style>
 <script>if(navigator.standalone===true)document.documentElement.classList.add('sa');
 // 로딩 중에는 시계 줄도 로딩 화면 색, 끝나면 초록
@@ -57,8 +59,8 @@ window.addEventListener('resize',function(){setTimeout(sendIns,100)});
 function goTop(){if(APPW)try{APPW.postMessage({sbk:'top'},APPO)}catch(x){}}
 document.getElementById('sb').addEventListener('click',goTop);
 if(navigator.standalone===true){(function(){
-  var R=20,last=0,kb=0,t=0,vv=window.visualViewport;
-  function rest(){if(document.body.style.overflow!=='hidden'&&!small())window.scrollTo(0,R);last=window.scrollY}
+  var R=20,last=0,upv=false,kb=0,t=0,vv=window.visualViewport;
+  function rest(){if((R===0||document.body.style.overflow!=='hidden')&&!small())window.scrollTo(0,R);last=window.scrollY}
   function small(){return !!vv&&vv.height<window.innerHeight-100}
   if(vv)vv.addEventListener('resize',function(){kb=Date.now();clearTimeout(t);t=setTimeout(rest,900)});
   window.addEventListener('scroll',function(){
@@ -69,6 +71,8 @@ if(navigator.standalone===true){(function(){
   window.addEventListener('load',function(){setTimeout(rest,300)});
   window.addEventListener('pageshow',function(){setTimeout(rest,300)});
   window.sbRest=function(){setTimeout(rest,50)};
+  // 초록 제목이 맨 위에 있을 때는 바깥 화면을 0에 두어 시계 뒤가 뿌옇게 되지 않게 함
+  window.sbUp=function(up){if(up===upv)return;upv=up;R=up?0:20;last=0;clearTimeout(t);t=setTimeout(rest,up?0:50)};
 })()}
 window.addEventListener('message',function(e){
   try{
@@ -76,6 +80,7 @@ window.addEventListener('message',function(e){
     var d=e.data||{};if(!d||!d.sbk)return;
     APPW=e.source;APPO=e.origin;sendIns();
     if(d.sbk==='ready'){hideLd();return}
+    if(d.sbk==='pos'){document.documentElement.classList.toggle('up',!!d.up&&!d.ov);if(window.sbUp&&insT())sbUp(!!d.up);return}
     if(d.sbk==='ovs'){var on=!!d.on,h=document.documentElement,b=document.body;h.style.overscrollBehavior=b.style.overscrollBehavior=on?'none':'';h.style.overflow=b.style.overflow=on?'hidden':'';if(window.sbRest)sbRest();return}
     var K='sbk_'+String(d.key||'pin');
     if(d.sbk==='get'){e.source.postMessage({sbk:'val',key:d.key||'pin',val:localStorage.getItem(K)||''},e.origin)}
