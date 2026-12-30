@@ -23,10 +23,11 @@ iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:bl
 #ld .bar i{display:block;width:40%;height:100%;border-radius:3px;background:#c9a646;animation:mv 1.2s ease-in-out infinite}
 @keyframes pl{50%{opacity:.35}}
 @keyframes mv{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
-#sb{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#2e7d32;z-index:10}
+#sb{position:fixed;top:0;left:0;right:0;height:0;background:#2e7d32;z-index:10}
+#sm{position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none}
 html.sa #sb{pointer-events:none}
-html.sa.tint #sb{height:max(12px,env(safe-area-inset-top,0px))}
-html.sa #fr{top:env(safe-area-inset-top,0px);bottom:auto;height:min(100%,calc(100vh - env(safe-area-inset-top,0px)))}
+html.sa.tint #sb{height:12px}
+html.sa #fr{top:0;bottom:auto;height:calc(env(safe-area-inset-top,0px) + min(100%,calc(100vh - env(safe-area-inset-top,0px))))}
 html.sa body{height:auto;min-height:calc(100% + 20px)}
 </style>
 <style>html.ld #sb{display:none}</style>
@@ -36,14 +37,18 @@ function ldTop(on){document.documentElement.classList.toggle('ld',on);document.q
 ldTop(true)</script>
 </head>
 <body>
-<div id="sb"></div>
+<div id="sb"></div><div id="sm"></div>
 <div id="ld"><img src="logo.png" alt="진천중앙교회"><div class="lt">LOADING...</div><div class="bar"><i></i></div></div>
 <div id="fr"><iframe src="https://script.google.com/macros/s/AKfycbxOzJJG9YYMjHNBtVDVQrpHpFOJXOgyCSzOgOOL5N9RG29jObuwnM-63rBmb3JqNNNS/exec" title="새벽빛" allow="clipboard-write"></iframe></div>
 <script>
-function hideLd(){var l=document.getElementById('ld');if(!l)return;ldTop(false);var hc=document.documentElement.classList;hc.add('tint');setTimeout(function(){hc.remove('tint')},2500);l.style.opacity='0';setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l)},500)}
+function hideLd(){var l=document.getElementById('ld');if(!l)return;ldTop(false);var hc=document.documentElement.classList;if(!insT())hc.add('tint');setTimeout(function(){hc.remove('tint')},2500);l.style.opacity='0';setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l)},500)}
 setTimeout(hideLd,20000);
 // 상단(시계 줄)을 누르면 앱 화면을 맨 위로: 아이폰이 바깥 화면을 0으로 올리는 것을 감지해 안쪽 앱에 알림
 var APPW=null,APPO='';
+// 시계 줄 높이를 안쪽 앱에 알려, 앱이 화면 맨 위부터 채우고 제목만 그만큼 내려오게 함
+function insT(){return document.getElementById('sm').offsetHeight||0}
+function sendIns(){if(APPW)try{APPW.postMessage({sbk:'inset',top:insT()},APPO)}catch(x){}}
+window.addEventListener('resize',function(){setTimeout(sendIns,100)});
 function goTop(){if(APPW)try{APPW.postMessage({sbk:'top'},APPO)}catch(x){}}
 document.getElementById('sb').addEventListener('click',goTop);
 if(navigator.standalone===true){(function(){
@@ -64,7 +69,7 @@ window.addEventListener('message',function(e){
   try{
     if(!/\.googleusercontent\.com$/.test(new URL(e.origin).hostname))return;
     var d=e.data||{};if(!d||!d.sbk)return;
-    APPW=e.source;APPO=e.origin;
+    APPW=e.source;APPO=e.origin;sendIns();
     if(d.sbk==='ready'){hideLd();return}
     if(d.sbk==='ovs'){var on=!!d.on,h=document.documentElement,b=document.body;h.style.overscrollBehavior=b.style.overscrollBehavior=on?'none':'';h.style.overflow=b.style.overflow=on?'hidden':'';if(window.sbRest)sbRest();return}
     var K='sbk_'+String(d.key||'pin');
