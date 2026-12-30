@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="새벽빛">
 <meta name="theme-color" content="#2e7d32">
   <script src="logo.js"></script>
@@ -24,6 +25,7 @@ iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;display:bl
 @keyframes mv{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
 #sb{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#2e7d32;z-index:10}
 html.sa #sb{pointer-events:none}
+html.sa.tint #sb{height:max(12px,env(safe-area-inset-top,0px))}
 html.sa #fr{top:env(safe-area-inset-top,0px);bottom:auto;height:min(100%,calc(100vh - env(safe-area-inset-top,0px)))}
 html.sa body{height:auto;min-height:calc(100% + 20px)}
 </style>
@@ -38,7 +40,7 @@ ldTop(true)</script>
 <div id="ld"><img src="logo.png" alt="진천중앙교회"><div class="lt">LOADING...</div><div class="bar"><i></i></div></div>
 <div id="fr"><iframe src="https://script.google.com/macros/s/AKfycbxOzJJG9YYMjHNBtVDVQrpHpFOJXOgyCSzOgOOL5N9RG29jObuwnM-63rBmb3JqNNNS/exec" title="새벽빛" allow="clipboard-write"></iframe></div>
 <script>
-function hideLd(){var l=document.getElementById('ld');if(!l)return;ldTop(false);l.style.opacity='0';setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l)},500)}
+function hideLd(){var l=document.getElementById('ld');if(!l)return;ldTop(false);var hc=document.documentElement.classList;hc.add('tint');setTimeout(function(){hc.remove('tint')},2500);l.style.opacity='0';setTimeout(function(){if(l.parentNode)l.parentNode.removeChild(l)},500)}
 setTimeout(hideLd,20000);
 // 상단(시계 줄)을 누르면 앱 화면을 맨 위로: 아이폰이 바깥 화면을 0으로 올리는 것을 감지해 안쪽 앱에 알림
 var APPW=null,APPO='';
