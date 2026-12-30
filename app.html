@@ -30,7 +30,9 @@ html.sa.tint #sb{height:12px}
 html.sa #fr{top:0;bottom:auto;height:calc(env(safe-area-inset-top,0px) + min(100%,calc(100vh - env(safe-area-inset-top,0px))))}
 html.sa body{height:auto;min-height:calc(100% + 20px)}
 </style>
-<style>html.ld #sb{display:none}</style>
+<style>html.ld #sb{display:none}
+html.ins,html.ins body,html.ins #fr{background:#fff}
+@media (prefers-color-scheme:dark){html.ins.ld,html.ins.ld body{background:#121212}}</style>
 <script>if(navigator.standalone===true)document.documentElement.classList.add('sa');
 // 로딩 중에는 시계 줄도 로딩 화면 색, 끝나면 초록
 function ldTop(on){document.documentElement.classList.toggle('ld',on);document.querySelector('meta[name=theme-color]').content=on?((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'#121212':'#ffffff'):'#2e7d32'}
@@ -47,7 +49,10 @@ setTimeout(hideLd,20000);
 var APPW=null,APPO='';
 // 시계 줄 높이를 안쪽 앱에 알려, 앱이 화면 맨 위부터 채우고 제목만 그만큼 내려오게 함
 function insT(){return document.getElementById('sm').offsetHeight||0}
-function sendIns(){if(APPW)try{APPW.postMessage({sbk:'inset',top:insT()},APPO)}catch(x){}}
+// 시계 뒤까지 채우는 화면에서는 메뉴 아래 남는 바탕을 메뉴와 같은 흰색으로
+function setIns(){document.documentElement.classList.toggle('ins',insT()>0)}
+setIns();window.addEventListener('load',setIns);
+function sendIns(){setIns();if(APPW)try{APPW.postMessage({sbk:'inset',top:insT()},APPO)}catch(x){}}
 window.addEventListener('resize',function(){setTimeout(sendIns,100)});
 function goTop(){if(APPW)try{APPW.postMessage({sbk:'top'},APPO)}catch(x){}}
 document.getElementById('sb').addEventListener('click',goTop);
